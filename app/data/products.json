@@ -167,7 +167,7 @@
       "nameEn": "Slim Modern Wardrobe",
       "dimensions": "215 × 150 × 55 cm",
       "price": 21200,
-      "image": "/images/prod-wardrobe-nordic.jpg",
+      "image": "/images/prod-wardrobe-6.jpg",
       "style": "slim",
       "colors": [
         { "id": "sand-beige", "nameAr": "بيج رملي", "nameEn": "Sand Beige", "hex": "#D5C9B6", "accentHex": "#423930" },
@@ -227,7 +227,7 @@
       "nameEn": "Savoy Storage Bed 180cm",
       "dimensions": "210 × 185 × 112 cm",
       "price": 20800,
-      "image": "/images/prod-bed.jpg",
+      "image": "/images/prod-bed-4.jpg",
       "style": "storage",
       "colors": [
         { "id": "warm-sand", "nameAr": "رملي دافئ", "nameEn": "Warm Sand", "hex": "#CBBBA6", "accentHex": "#EAE2D6" },
@@ -302,7 +302,7 @@
       "nameEn": "Console 4-Drawer Vanity",
       "dimensions": "160 × 135 × 46 cm",
       "price": 13400,
-      "image": "/images/prod-dresser.jpg",
+      "image": "/images/prod-dresser-2.jpg",
       "style": "wide-vanity",
       "colors": [
         { "id": "walnut-brass", "nameAr": "جوز ونحاس", "nameEn": "Walnut & Brass", "hex": "#633F2B", "accentHex": "#D5B173" },
@@ -332,7 +332,7 @@
       "nameEn": "Nora Pedestal Nightstand",
       "dimensions": "52 × 48 × 40 cm",
       "price": 4200,
-      "image": "/images/prod-nightstand.jpg",
+      "image": "/images/prod-nightstand-2.jpg",
       "style": "pedestal",
       "colors": [
         { "id": "smoked-walnut", "nameAr": "جوز مدخن", "nameEn": "Smoked Walnut", "hex": "#4E3427", "accentHex": "#D4B483" },
@@ -347,7 +347,7 @@
       "nameEn": "Sol Open-Shelf Nightstand",
       "dimensions": "56 × 50 × 42 cm",
       "price": 3950,
-      "image": "/images/prod-nightstand.jpg",
+      "image": "/images/prod-nightstand-3.jpg",
       "style": "open-shelf",
       "colors": [
         { "id": "matte-ivory", "nameAr": "أوف وايت مطفي", "nameEn": "Matte Ivory", "hex": "#EAE3D8", "accentHex": "#B6915E" },
