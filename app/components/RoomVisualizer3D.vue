@@ -303,7 +303,7 @@ const buildRoomShell = (targetScene: THREE.Scene) => {
   targetScene.add(trimLeft)
 }
 
-const createWardrobeMesh = (mainHex: string, accentHex: string) => {
+const createWardrobeMesh = (mainHex: string, accentHex: string, style = 'tall-hinged') => {
   const group = new THREE.Group()
   const mainMat = new THREE.MeshStandardMaterial({
     map: createWoodTexture(mainHex),
@@ -311,120 +311,301 @@ const createWardrobeMesh = (mainHex: string, accentHex: string) => {
     metalness: 0.06,
   })
   const accentMat = new THREE.MeshStandardMaterial({ color: accentHex, roughness: 0.28, metalness: 0.72 })
+  const seamMat = new THREE.MeshStandardMaterial({ color: 0x1a1714, roughness: 0.8 })
+  const mirrorMat = new THREE.MeshStandardMaterial({ color: 0xc9d1d6, roughness: 0.08, metalness: 0.88 })
 
-  const body = new THREE.Mesh(new THREE.BoxGeometry(1.75, 2.25, 0.62), mainMat)
-  body.position.y = 1.125
-  body.castShadow = true
-  body.receiveShadow = true
-  group.add(body)
+  if (style === 'sliding') {
+    // Wide Kyoto Sliding Wardrobe with 2 overlapping offset sliding panels & recessed grooves
+    const body = new THREE.Mesh(new THREE.BoxGeometry(2.15, 2.25, 0.58), mainMat)
+    body.position.y = 1.125
+    body.castShadow = true
+    body.receiveShadow = true
+    group.add(body)
 
-  // Door seam + handles
-  const seam = new THREE.Mesh(
-    new THREE.BoxGeometry(0.015, 2.1, 0.02),
-    new THREE.MeshStandardMaterial({ color: 0x1a1714, roughness: 0.8 }),
-  )
-  seam.position.set(0, 1.15, 0.31)
-  group.add(seam)
+    const doorL = new THREE.Mesh(new THREE.BoxGeometry(1.06, 2.15, 0.04), mainMat)
+    doorL.position.set(-0.52, 1.13, 0.305)
+    doorL.castShadow = true
+    group.add(doorL)
 
-  const handleL = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.65, 0.03), accentMat)
-  handleL.position.set(-0.08, 1.15, 0.325)
-  handleL.castShadow = true
-  group.add(handleL)
+    const doorR = new THREE.Mesh(new THREE.BoxGeometry(1.06, 2.15, 0.04), mainMat)
+    doorR.position.set(0.52, 1.13, 0.335)
+    doorR.castShadow = true
+    group.add(doorR)
 
-  const handleR = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.65, 0.03), accentMat)
-  handleR.position.set(0.08, 1.15, 0.325)
-  handleR.castShadow = true
-  group.add(handleR)
+    const grooveL = new THREE.Mesh(new THREE.BoxGeometry(0.025, 1.6, 0.02), accentMat)
+    grooveL.position.set(-0.98, 1.13, 0.33)
+    group.add(grooveL)
+
+    const grooveR = new THREE.Mesh(new THREE.BoxGeometry(0.025, 1.6, 0.02), accentMat)
+    grooveR.position.set(0.98, 1.13, 0.36)
+    group.add(grooveR)
+  } else if (style === 'mirror') {
+    // 3-door Atelier Wardrobe with center full-height mirror door
+    const body = new THREE.Mesh(new THREE.BoxGeometry(1.9, 2.3, 0.6), mainMat)
+    body.position.y = 1.15
+    body.castShadow = true
+    body.receiveShadow = true
+    group.add(body)
+
+    const mirrorDoor = new THREE.Mesh(new THREE.BoxGeometry(0.58, 2.16, 0.02), mirrorMat)
+    mirrorDoor.position.set(0, 1.16, 0.305)
+    group.add(mirrorDoor)
+
+    ;[-0.31, 0.31].forEach((x) => {
+      const seam = new THREE.Mesh(new THREE.BoxGeometry(0.015, 2.16, 0.02), seamMat)
+      seam.position.set(x, 1.16, 0.305)
+      group.add(seam)
+    })
+
+    ;[-0.38, 0.38].forEach((x) => {
+      const h = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.85, 0.03), accentMat)
+      h.position.set(x, 1.15, 0.325)
+      group.add(h)
+    })
+  } else if (style === 'compact') {
+    // Nordic 2-door raised on 4 tapered Scandinavian legs
+    const body = new THREE.Mesh(new THREE.BoxGeometry(1.45, 1.95, 0.56), mainMat)
+    body.position.y = 1.15
+    body.castShadow = true
+    body.receiveShadow = true
+    group.add(body)
+
+    const legGeo = new THREE.BoxGeometry(0.06, 0.22, 0.06)
+    ;[
+      [-0.62, 0.11, -0.2],
+      [0.62, 0.11, -0.2],
+      [-0.62, 0.11, 0.2],
+      [0.62, 0.11, 0.2],
+    ].forEach(([x, y, z]) => {
+      const leg = new THREE.Mesh(legGeo, mainMat)
+      leg.position.set(x!, y!, z!)
+      leg.castShadow = true
+      group.add(leg)
+    })
+
+    const seam = new THREE.Mesh(new THREE.BoxGeometry(0.015, 1.85, 0.02), seamMat)
+    seam.position.set(0, 1.15, 0.285)
+    group.add(seam)
+
+    ;[-0.07, 0.07].forEach((x) => {
+      const h = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.4, 0.03), accentMat)
+      h.position.set(x, 1.15, 0.305)
+      group.add(h)
+    })
+  } else if (style === 'fluted') {
+    // Venice Fluted Wardrobe with vertical 3D ribbed slats & brass plinth
+    const plinth = new THREE.Mesh(new THREE.BoxGeometry(2.05, 0.1, 0.58), accentMat)
+    plinth.position.y = 0.05
+    plinth.castShadow = true
+    group.add(plinth)
+
+    const body = new THREE.Mesh(new THREE.BoxGeometry(2.1, 2.2, 0.6), mainMat)
+    body.position.y = 1.2
+    body.castShadow = true
+    body.receiveShadow = true
+    group.add(body)
+
+    // 14 vertical fluted ribs
+    for (let i = -7; i <= 7; i++) {
+      if (i === 0) continue
+      const slat = new THREE.Mesh(new THREE.BoxGeometry(0.035, 2.1, 0.025), mainMat)
+      slat.position.set(i * 0.13, 1.2, 0.31)
+      slat.castShadow = true
+      group.add(slat)
+    }
+
+    ;[-0.06, 0.06].forEach((x) => {
+      const h = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.9, 0.04), accentMat)
+      h.position.set(x, 1.2, 0.335)
+      group.add(h)
+    })
+  } else if (style === 'slim') {
+    // Slim 2-door modern wardrobe
+    const body = new THREE.Mesh(new THREE.BoxGeometry(1.5, 2.15, 0.54), mainMat)
+    body.position.y = 1.075
+    body.castShadow = true
+    body.receiveShadow = true
+    group.add(body)
+
+    const seam = new THREE.Mesh(new THREE.BoxGeometry(0.015, 2.05, 0.02), seamMat)
+    seam.position.set(0, 1.08, 0.275)
+    group.add(seam)
+
+    ;[-0.06, 0.06].forEach((x) => {
+      const h = new THREE.Mesh(new THREE.BoxGeometry(0.02, 1.1, 0.03), accentMat)
+      h.position.set(x, 1.08, 0.295)
+      group.add(h)
+    })
+  } else {
+    // Default tall-hinged 3-door Milano wardrobe
+    const body = new THREE.Mesh(new THREE.BoxGeometry(1.85, 2.25, 0.62), mainMat)
+    body.position.y = 1.125
+    body.castShadow = true
+    body.receiveShadow = true
+    group.add(body)
+
+    ;[-0.31, 0.31].forEach((x) => {
+      const seam = new THREE.Mesh(new THREE.BoxGeometry(0.015, 2.15, 0.02), seamMat)
+      seam.position.set(x, 1.14, 0.315)
+      group.add(seam)
+    })
+
+    ;[-0.38, -0.24, 0.38].forEach((x) => {
+      const h = new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.72, 0.03), accentMat)
+      h.position.set(x, 1.15, 0.335)
+      h.castShadow = true
+      group.add(h)
+    })
+  }
 
   return group
 }
 
-const createBedMesh = (mainHex: string, accentHex: string) => {
+const createBedMesh = (mainHex: string, accentHex: string, style = 'platform') => {
   const group = new THREE.Group()
   const frameMat = new THREE.MeshStandardMaterial({ map: createWoodTexture(mainHex), roughness: 0.6, metalness: 0.06 })
   const fabricMat = new THREE.MeshStandardMaterial({ color: accentHex, roughness: 0.85 })
   const sheetMat = new THREE.MeshStandardMaterial({ color: 0xf5f1ea, roughness: 0.9 })
 
-  // Platform frame
-  const base = new THREE.Mesh(new THREE.BoxGeometry(1.95, 0.28, 2.2), frameMat)
-  base.position.y = 0.14
+  const width = style === 'king-timber' ? 2.15 : style === 'boucle' ? 1.8 : 1.95
+  const baseHeight = style === 'storage' ? 0.42 : 0.26
+
+  // Frame base
+  const base = new THREE.Mesh(new THREE.BoxGeometry(width, baseHeight, 2.2), frameMat)
+  base.position.y = baseHeight / 2
   base.castShadow = true
   base.receiveShadow = true
   group.add(base)
 
-  // Headboard
-  const headboard = new THREE.Mesh(new THREE.BoxGeometry(1.98, 1.15, 0.14), fabricMat)
-  headboard.position.set(0, 0.65, -1.03)
-  headboard.castShadow = true
-  headboard.receiveShadow = true
-  group.add(headboard)
+  if (style === 'storage') {
+    // Visible storage drawer seams on sides & front
+    const drawerLine = new THREE.Mesh(
+      new THREE.BoxGeometry(width + 0.02, 0.015, 0.02),
+      new THREE.MeshStandardMaterial({ color: 0x1a1714 }),
+    )
+    drawerLine.position.set(0, 0.22, 1.105)
+    group.add(drawerLine)
+  }
+
+  // Headboard variations
+  if (style === 'boucle') {
+    // Curved plush bouclé headboard
+    const hb = new THREE.Mesh(new THREE.BoxGeometry(width + 0.08, 1.05, 0.18), fabricMat)
+    hb.position.set(0, 0.65, -1.03)
+    hb.castShadow = true
+    group.add(hb)
+    const topRoll = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, width + 0.08, 16), fabricMat)
+    topRoll.rotation.z = Math.PI / 2
+    topRoll.position.set(0, 1.17, -1.03)
+    group.add(topRoll)
+  } else if (style === 'king-timber') {
+    // Solid timber slatted headboard
+    const hb = new THREE.Mesh(new THREE.BoxGeometry(width + 0.12, 1.25, 0.12), frameMat)
+    hb.position.set(0, 0.72, -1.04)
+    hb.castShadow = true
+    group.add(hb)
+  } else {
+    const hb = new THREE.Mesh(new THREE.BoxGeometry(width + 0.04, 1.15, 0.14), fabricMat)
+    hb.position.set(0, 0.65, -1.03)
+    hb.castShadow = true
+    group.add(hb)
+  }
 
   // Mattress
-  const mattress = new THREE.Mesh(new THREE.BoxGeometry(1.82, 0.24, 2.04), sheetMat)
-  mattress.position.set(0, 0.38, 0.02)
+  const mattressY = baseHeight + 0.11
+  const mattress = new THREE.Mesh(new THREE.BoxGeometry(width - 0.12, 0.24, 2.04), sheetMat)
+  mattress.position.set(0, mattressY, 0.02)
   mattress.castShadow = true
   mattress.receiveShadow = true
   group.add(mattress)
 
   // Accent throw blanket
-  const throwBlanket = new THREE.Mesh(new THREE.BoxGeometry(1.84, 0.05, 0.72), fabricMat)
-  throwBlanket.position.set(0, 0.49, 0.56)
+  const throwBlanket = new THREE.Mesh(new THREE.BoxGeometry(width - 0.1, 0.05, 0.72), fabricMat)
+  throwBlanket.position.set(0, mattressY + 0.11, 0.56)
   throwBlanket.castShadow = true
   group.add(throwBlanket)
 
   // Two pillows
-  const pillowL = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.12, 0.42), sheetMat)
-  pillowL.position.set(-0.44, 0.55, -0.7)
-  pillowL.rotation.x = 0.15
-  pillowL.castShadow = true
-  group.add(pillowL)
-
-  const pillowR = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.12, 0.42), sheetMat)
-  pillowR.position.set(0.44, 0.55, -0.7)
-  pillowR.rotation.x = 0.15
-  pillowR.castShadow = true
-  group.add(pillowR)
+  ;[-0.44, 0.44].forEach((x) => {
+    const pillow = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.12, 0.42), sheetMat)
+    pillow.position.set(x, mattressY + 0.17, -0.7)
+    pillow.rotation.x = 0.15
+    pillow.castShadow = true
+    group.add(pillow)
+  })
 
   return group
 }
 
-const createNightstandMesh = (mainHex: string, accentHex: string) => {
+const createNightstandMesh = (mainHex: string, accentHex: string, style = 'two-drawer') => {
   const group = new THREE.Group()
   const mainMat = new THREE.MeshStandardMaterial({ map: createWoodTexture(mainHex), roughness: 0.58 })
   const accentMat = new THREE.MeshStandardMaterial({ color: accentHex, roughness: 0.3, metalness: 0.65 })
 
-  const box = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.48, 0.45), mainMat)
-  box.position.y = 0.32
-  box.castShadow = true
-  box.receiveShadow = true
-  group.add(box)
+  if (style === 'pedestal') {
+    // Solid pedestal block nightstand (no legs)
+    const box = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.54, 0.45), mainMat)
+    box.position.y = 0.27
+    box.castShadow = true
+    box.receiveShadow = true
+    group.add(box)
 
-  // Legs
-  const legGeo = new THREE.BoxGeometry(0.05, 0.1, 0.05)
-  ;[
-    [-0.22, 0.05, -0.17],
-    [0.22, 0.05, -0.17],
-    [-0.22, 0.05, 0.17],
-    [0.22, 0.05, 0.17],
-  ].forEach(([x, y, z]) => {
-    const leg = new THREE.Mesh(legGeo, mainMat)
-    leg.position.set(x!, y!, z!)
-    leg.castShadow = true
-    group.add(leg)
-  })
+    ;[0.38, 0.18].forEach((y) => {
+      const pull = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.02, 0.02), accentMat)
+      pull.position.set(0, y, 0.235)
+      group.add(pull)
+    })
+  } else if (style === 'open-shelf') {
+    // Top drawer + open lower cubby + legs
+    const topBox = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.22, 0.45), mainMat)
+    topBox.position.y = 0.45
+    topBox.castShadow = true
+    group.add(topBox)
 
-  // Drawer pulls
-  ;[0.42, 0.24].forEach((y) => {
+    const shelf = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.04, 0.43), mainMat)
+    shelf.position.y = 0.18
+    shelf.castShadow = true
+    group.add(shelf)
+
+    ;[-0.25, 0.25].forEach((x) => {
+      const side = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.24, 0.43), mainMat)
+      side.position.set(x, 0.28, 0)
+      group.add(side)
+    })
+
     const pull = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.02, 0.02), accentMat)
-    pull.position.set(0, y, 0.235)
+    pull.position.set(0, 0.45, 0.235)
     group.add(pull)
-  })
+  } else {
+    // Classic 2-drawer on 4 legs
+    const box = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.48, 0.45), mainMat)
+    box.position.y = 0.32
+    box.castShadow = true
+    box.receiveShadow = true
+    group.add(box)
 
-  // Small bedside lamp
-  const lampBase = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.06, 0.08, 0.14, 16),
-    accentMat,
-  )
+    const legGeo = new THREE.BoxGeometry(0.05, 0.1, 0.05)
+    ;[
+      [-0.22, 0.05, -0.17],
+      [0.22, 0.05, -0.17],
+      [-0.22, 0.05, 0.17],
+      [0.22, 0.05, 0.17],
+    ].forEach(([x, y, z]) => {
+      const leg = new THREE.Mesh(legGeo, mainMat)
+      leg.position.set(x!, y!, z!)
+      leg.castShadow = true
+      group.add(leg)
+    })
+
+    ;[0.42, 0.24].forEach((y) => {
+      const pull = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.02, 0.02), accentMat)
+      pull.position.set(0, y, 0.235)
+      group.add(pull)
+    })
+  }
+
+  // Bedside lamp on top
+  const lampBase = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 0.14, 16), accentMat)
   lampBase.position.set(0, 0.63, 0)
   lampBase.castShadow = true
   group.add(lampBase)
@@ -439,24 +620,28 @@ const createNightstandMesh = (mainHex: string, accentHex: string) => {
   return group
 }
 
-const createDresserMesh = (mainHex: string, accentHex: string) => {
+const createDresserMesh = (mainHex: string, accentHex: string, style = 'round-mirror') => {
   const group = new THREE.Group()
   const mainMat = new THREE.MeshStandardMaterial({ map: createWoodTexture(mainHex), roughness: 0.55 })
   const accentMat = new THREE.MeshStandardMaterial({ color: accentHex, roughness: 0.3, metalness: 0.6 })
+  const glassMat = new THREE.MeshStandardMaterial({ color: 0xdbe3e8, roughness: 0.12, metalness: 0.85 })
 
-  const top = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.24, 0.48), mainMat)
+  const width = style === 'wide-vanity' ? 1.55 : 1.3
+  const topHeight = style === 'wide-vanity' ? 0.34 : 0.24
+
+  const top = new THREE.Mesh(new THREE.BoxGeometry(width, topHeight, 0.48), mainMat)
   top.position.y = 0.72
   top.castShadow = true
   top.receiveShadow = true
   group.add(top)
 
-  // Tapered legs
   const legGeo = new THREE.BoxGeometry(0.06, 0.6, 0.06)
+  const lx = width / 2 - 0.1
   ;[
-    [-0.56, 0.3, -0.18],
-    [0.56, 0.3, -0.18],
-    [-0.56, 0.3, 0.18],
-    [0.56, 0.3, 0.18],
+    [-lx, 0.3, -0.18],
+    [lx, 0.3, -0.18],
+    [-lx, 0.3, 0.18],
+    [lx, 0.3, 0.18],
   ].forEach(([x, y, z]) => {
     const leg = new THREE.Mesh(legGeo, mainMat)
     leg.position.set(x!, y!, z!)
@@ -464,32 +649,48 @@ const createDresserMesh = (mainHex: string, accentHex: string) => {
     group.add(leg)
   })
 
-  // Round mirror
-  const mirrorFrame = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.04, 32), mainMat)
-  mirrorFrame.rotation.x = Math.PI / 2
-  mirrorFrame.position.set(0, 1.38, -0.16)
-  mirrorFrame.castShadow = true
-  group.add(mirrorFrame)
+  if (style === 'wide-vanity') {
+    // Rectangular framed mirror + 4 drawer pulls
+    const mFrame = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.72, 0.04), mainMat)
+    mFrame.position.set(0, 1.32, -0.18)
+    mFrame.castShadow = true
+    group.add(mFrame)
 
-  const mirrorGlass = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.38, 0.38, 0.045, 32),
-    new THREE.MeshStandardMaterial({ color: 0xdbe3e8, roughness: 0.12, metalness: 0.85 }),
-  )
-  mirrorGlass.rotation.x = Math.PI / 2
-  mirrorGlass.position.set(0, 1.38, -0.155)
-  group.add(mirrorGlass)
+    const mGlass = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.62, 0.045), glassMat)
+    mGlass.position.set(0, 1.32, -0.175)
+    group.add(mGlass)
 
-  // Drawer pulls
-  ;[-0.3, 0.3].forEach((x) => {
-    const pull = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.02, 0.02), accentMat)
-    pull.position.set(x, 0.72, 0.25)
-    group.add(pull)
-  })
+    ;[-0.4, 0.4].forEach((x) => {
+      ;[0.78, 0.64].forEach((y) => {
+        const pull = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.02, 0.02), accentMat)
+        pull.position.set(x, y, 0.25)
+        group.add(pull)
+      })
+    })
+  } else {
+    // Round mirror + 2 drawer pulls
+    const mirrorFrame = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.04, 32), mainMat)
+    mirrorFrame.rotation.x = Math.PI / 2
+    mirrorFrame.position.set(0, 1.38, -0.16)
+    mirrorFrame.castShadow = true
+    group.add(mirrorFrame)
+
+    const mirrorGlass = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.045, 32), glassMat)
+    mirrorGlass.rotation.x = Math.PI / 2
+    mirrorGlass.position.set(0, 1.38, -0.155)
+    group.add(mirrorGlass)
+
+    ;[-0.3, 0.3].forEach((x) => {
+      const pull = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.02, 0.02), accentMat)
+      pull.position.set(x, 0.72, 0.25)
+      group.add(pull)
+    })
+  }
 
   return group
 }
 
-const createVitrineMesh = (mainHex: string, accentHex: string) => {
+const createVitrineMesh = (mainHex: string, accentHex: string, style = 'double-glass') => {
   const group = new THREE.Group()
   const mainMat = new THREE.MeshStandardMaterial({ map: createWoodTexture(mainHex), roughness: 0.5 })
   const glassMat = new THREE.MeshStandardMaterial({
@@ -505,42 +706,45 @@ const createVitrineMesh = (mainHex: string, accentHex: string) => {
     emissiveIntensity: 0.45,
   })
 
-  // Back & sides frame
-  const back = new THREE.Mesh(new THREE.BoxGeometry(1.05, 2.1, 0.06), mainMat)
-  back.position.set(0, 1.05, -0.2)
+  const w = style === 'wide-vitrine' ? 1.55 : style === 'tall-glass' ? 0.85 : 1.06
+  const h = style === 'wide-vitrine' ? 1.95 : 2.1
+
+  const back = new THREE.Mesh(new THREE.BoxGeometry(w - 0.02, h, 0.06), mainMat)
+  back.position.set(0, h / 2, -0.2)
   back.castShadow = true
   group.add(back)
 
-  const sideL = new THREE.Mesh(new THREE.BoxGeometry(0.06, 2.1, 0.44), mainMat)
-  sideL.position.set(-0.5, 1.05, 0)
-  sideL.castShadow = true
-  group.add(sideL)
+  ;[-w / 2 + 0.03, w / 2 - 0.03].forEach((x) => {
+    const side = new THREE.Mesh(new THREE.BoxGeometry(0.06, h, 0.44), mainMat)
+    side.position.set(x, h / 2, 0)
+    side.castShadow = true
+    group.add(side)
+  })
 
-  const sideR = new THREE.Mesh(new THREE.BoxGeometry(0.06, 2.1, 0.44), mainMat)
-  sideR.position.set(0.5, 1.05, 0)
-  sideR.castShadow = true
-  group.add(sideR)
-
-  const top = new THREE.Mesh(new THREE.BoxGeometry(1.06, 0.08, 0.46), mainMat)
-  top.position.set(0, 2.08, 0)
+  const top = new THREE.Mesh(new THREE.BoxGeometry(w, 0.08, 0.46), mainMat)
+  top.position.set(0, h - 0.02, 0)
   top.castShadow = true
   group.add(top)
 
-  const bottom = new THREE.Mesh(new THREE.BoxGeometry(1.06, 0.14, 0.46), mainMat)
-  bottom.position.set(0, 0.07, 0)
+  const bottom = new THREE.Mesh(
+    new THREE.BoxGeometry(w, style === 'wide-vitrine' ? 0.52 : 0.14, 0.46),
+    mainMat,
+  )
+  bottom.position.set(0, style === 'wide-vitrine' ? 0.26 : 0.07, 0)
   bottom.castShadow = true
   group.add(bottom)
 
   // Shelves with warm LED strip
-  ;[0.6, 1.1, 1.6].forEach((y) => {
-    const shelf = new THREE.Mesh(new THREE.BoxGeometry(0.94, 0.025, 0.38), ledMat)
+  const shelfLevels = style === 'tall-glass' ? [0.5, 0.95, 1.4, 1.78] : [0.65, 1.12, 1.58]
+  shelfLevels.forEach((y) => {
+    const shelf = new THREE.Mesh(new THREE.BoxGeometry(w - 0.12, 0.025, 0.38), ledMat)
     shelf.position.set(0, y, -0.01)
     group.add(shelf)
   })
 
   // Glass front
-  const glassFront = new THREE.Mesh(new THREE.BoxGeometry(0.94, 1.9, 0.02), glassMat)
-  glassFront.position.set(0, 1.05, 0.21)
+  const glassFront = new THREE.Mesh(new THREE.BoxGeometry(w - 0.1, h - 0.25, 0.02), glassMat)
+  glassFront.position.set(0, h / 2 + 0.05, 0.21)
   group.add(glassFront)
 
   return group
@@ -553,32 +757,52 @@ const populateFurniture = () => {
   const pieces = selectedPieces.value
 
   if (pieces.wardrobe) {
-    const mesh = createWardrobeMesh(pieces.wardrobe.color.hex, pieces.wardrobe.color.accentHex)
+    const mesh = createWardrobeMesh(
+      pieces.wardrobe.color.hex,
+      pieces.wardrobe.color.accentHex,
+      pieces.wardrobe.product.style,
+    )
     mesh.position.set(-2.95, 0, -1.2)
     mesh.rotation.y = Math.PI / 2
     furnitureGroup.add(mesh)
   }
 
   if (pieces.bed) {
-    const mesh = createBedMesh(pieces.bed.color.hex, pieces.bed.color.accentHex)
+    const mesh = createBedMesh(
+      pieces.bed.color.hex,
+      pieces.bed.color.accentHex,
+      pieces.bed.product.style,
+    )
     mesh.position.set(0.1, 0, -1.85)
     furnitureGroup.add(mesh)
   }
 
   if (pieces.nightstand) {
-    const mesh = createNightstandMesh(pieces.nightstand.color.hex, pieces.nightstand.color.accentHex)
+    const mesh = createNightstandMesh(
+      pieces.nightstand.color.hex,
+      pieces.nightstand.color.accentHex,
+      pieces.nightstand.product.style,
+    )
     mesh.position.set(-1.35, 0, -2.65)
     furnitureGroup.add(mesh)
   }
 
   if (pieces.dresser) {
-    const mesh = createDresserMesh(pieces.dresser.color.hex, pieces.dresser.color.accentHex)
+    const mesh = createDresserMesh(
+      pieces.dresser.color.hex,
+      pieces.dresser.color.accentHex,
+      pieces.dresser.product.style,
+    )
     mesh.position.set(2.35, 0, -2.6)
     furnitureGroup.add(mesh)
   }
 
   if (pieces.vitrine) {
-    const mesh = createVitrineMesh(pieces.vitrine.color.hex, pieces.vitrine.color.accentHex)
+    const mesh = createVitrineMesh(
+      pieces.vitrine.color.hex,
+      pieces.vitrine.color.accentHex,
+      pieces.vitrine.product.style,
+    )
     mesh.position.set(2.75, 0, -0.4)
     mesh.rotation.y = -Math.PI / 2
     furnitureGroup.add(mesh)
