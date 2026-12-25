@@ -71,8 +71,8 @@ const computeForegroundMask = (imgData: ImageData): Float32Array => {
     const minC = Math.min(r, g, b)
     const chroma = maxC - minC
     const lum = (r + g + b) / 3
-    // Studio wall & floor are neutral (low chroma) and reasonably bright
-    return chroma < 32 && lum > 130
+    // Catch both dark/neutral floor shadows (chroma < 24, lum > 55) and warm beige plaster walls (chroma < 46, lum > 135)
+    return (chroma < 24 && lum > 55) || (chroma < 46 && lum > 135)
   }
 
   const enqueue = (idx: number) => {
@@ -121,7 +121,7 @@ const computeForegroundMask = (imgData: ImageData): Float32Array => {
 
       // Stop flood-fill at sharp furniture edges
       const diff = Math.abs(cr - nr) + Math.abs(cg - ng) + Math.abs(cb - nbB)
-      if (diff < 26 && isNeutralBgPixel(nb)) {
+      if (diff < 32 && isNeutralBgPixel(nb)) {
         visited[nb] = 1
         isBg[nb] = 1
         queue[tail++] = nb
@@ -179,16 +179,25 @@ const applyColorToCanvas = () => {
 
   // Soften extreme neon saturation slightly so it looks like real wood stain / lacquer
   const avgT = (tr + tg + tb) / 3
-  const nr = Math.round(avgT + (tr - avgT) * 0.72)
-  const ng = Math.round(avgT + (tg - avgT) * 0.72)
-  const nb = Math.round(avgT + (tb - avgT) * 0.72)
+  const nr = Math.round(avgT + (tr - avgT) * 0.68)
+  const ng = Math.round(avgT + (tg - avgT) * 0.68)
+  const nb = Math.round(avgT + (tb - avgT) * 0.68)
 
   for (let i = 0, p = 0; i < srcData.length; i += 4, p++) {
     const r = srcData[i]!
     const g = srcData[i + 1]!
     const b = srcData[i + 2]!
     const a = srcData[i + 3]!
-    const mask = cachedMask[p]!
+    let mask = cachedMask[p]!
+
+    // Guard against recoloring bright neutral white sheets or bright plaster walls
+    const maxC = Math.max(r, g, b)
+    const minC = Math.min(r, g, b)
+    const chroma = maxC - minC
+    const brightness = (r + g + b) / 3
+    if (chroma < 26 && brightness > 182) {
+      mask = 0
+    }
 
     if (mask <= 0.02) {
       dst[i] = r
@@ -198,7 +207,6 @@ const applyColorToCanvas = () => {
     } else {
       // Preserve real wood grain & shadow luminance from original photo
       const origLum = (0.299 * r + 0.587 * g + 0.114 * b) / 255
-      // Blend original shading with target color brightness
       const shade = origLum * (0.65 + targetLum * 0.75)
 
       const cr = Math.min(255, Math.max(0, Math.round(nr * (0.35 + shade * 0.85))))
