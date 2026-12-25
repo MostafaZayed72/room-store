@@ -81,6 +81,9 @@
     "copyMessage": "نسخ الرسالة",
     "copied": "تم النسخ!",
     "resetCamera": "إعادة ضبط الزاوية",
+    "saveImage": "حفظ صورة 3D",
+    "saveGlb": "حفظ مجسم (.glb)",
+    "shareImage": "مشاركة الصورة واتساب",
     "close": "رجوع للتعديل",
     "messagePreview": "معاينة رسالة واتساب"
   },

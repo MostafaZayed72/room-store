@@ -141,6 +141,40 @@
         </div>
 
         <div class="space-y-2.5 pt-2 border-t border-[#E5DDD0] dark:border-[#2C2620]">
+          <!-- Save 3D Snapshot & GLB Model -->
+          <div class="grid grid-cols-2 gap-2">
+            <button
+              id="save-3d-image-btn"
+              type="button"
+              @click="save3DImage"
+              class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#F4ECE0] hover:bg-[#EAE0CF] dark:bg-[#262019] dark:hover:bg-[#322A21] text-[#2A221B] dark:text-[#EAE3D8] text-xs font-semibold transition-colors cursor-pointer"
+            >
+              <Camera class="w-4 h-4 text-[#9A6B3B] dark:text-[#D5B173]" />
+              <span>{{ t('visualizer.saveImage') }}</span>
+            </button>
+
+            <button
+              id="save-3d-glb-btn"
+              type="button"
+              @click="save3DModel"
+              class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#F4ECE0] hover:bg-[#EAE0CF] dark:bg-[#262019] dark:hover:bg-[#322A21] text-[#2A221B] dark:text-[#EAE3D8] text-xs font-semibold transition-colors cursor-pointer"
+            >
+              <Download class="w-4 h-4 text-[#9A6B3B] dark:text-[#D5B173]" />
+              <span>{{ t('visualizer.saveGlb') }}</span>
+            </button>
+          </div>
+
+          <!-- Share 3D Image + Design directly (Native Share on mobile, Download + WhatsApp fallback on desktop) -->
+          <button
+            id="share-3d-whatsapp-btn"
+            type="button"
+            @click="share3DToWhatsApp"
+            class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-[#25D366] text-[#1D9F4D] dark:text-[#4ADE80] hover:bg-[#25D366]/10 font-semibold text-xs sm:text-sm transition-colors cursor-pointer"
+          >
+            <Share2 class="w-4 h-4" />
+            <span>{{ t('visualizer.shareImage') }}</span>
+          </button>
+
           <a
             id="send-design-whatsapp-btn"
             :href="buildWhatsAppUrl()"
@@ -168,7 +202,8 @@
 <script setup lang="ts">
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
-import { X, RotateCcw, RotateCw, MessageCircle, Copy, Check } from 'lucide-vue-next'
+import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js'
+import { X, RotateCcw, RotateCw, MessageCircle, Copy, Check, Camera, Download, Share2 } from 'lucide-vue-next'
 
 defineEmits<{ close: [] }>()
 
@@ -225,6 +260,71 @@ const toggleAutoRotate = () => {
     controls.autoRotate = autoRotate.value
     controls.autoRotateSpeed = 2.0
   }
+}
+
+const get3DSnapshotBlob = (): Promise<Blob | null> => {
+  return new Promise((resolve) => {
+    if (!renderer || !scene || !camera) return resolve(null)
+    renderer.render(scene, camera)
+    renderer.domElement.toBlob((blob) => resolve(blob), 'image/png')
+  })
+}
+
+const save3DImage = async () => {
+  const blob = await get3DSnapshotBlob()
+  if (!blob) return
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = 'room-store-3d-design.png'
+  a.click()
+  URL.revokeObjectURL(url)
+}
+
+const save3DModel = () => {
+  if (!scene) return
+  const exporter = new GLTFExporter()
+  exporter.parse(
+    scene,
+    (result) => {
+      const blob =
+        result instanceof ArrayBuffer
+          ? new Blob([result], { type: 'model/gltf-binary' })
+          : new Blob([JSON.stringify(result)], { type: 'application/json' })
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = result instanceof ArrayBuffer ? 'room-store-3d.glb' : 'room-store-3d.gltf'
+      a.click()
+      URL.revokeObjectURL(url)
+    },
+    (err) => {
+      console.error('GLB export error:', err)
+    },
+    { binary: true },
+  )
+}
+
+const share3DToWhatsApp = async () => {
+  const blob = await get3DSnapshotBlob()
+  if (blob && typeof navigator !== 'undefined' && navigator.share) {
+    const file = new File([blob], 'room-store-3d-design.png', { type: 'image/png' })
+    const shareData: ShareData = {
+      title: 'Room Store 3D Design',
+      text: whatsappText.value,
+      files: [file],
+    }
+    if (!navigator.canShare || navigator.canShare(shareData)) {
+      try {
+        await navigator.share(shareData)
+        return
+      } catch {
+        // User canceled or share unsupported, fall through
+      }
+    }
+  }
+  await save3DImage()
+  window.open(buildWhatsAppUrl(), '_blank', 'noopener,noreferrer')
 }
 
 const createWoodTexture = (hex: string) => {
@@ -819,7 +919,7 @@ onMounted(() => {
   camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100)
   camera.position.set(5.4, 4.1, 6.2)
 
-  renderer = new THREE.WebGLRenderer({ antialias: true })
+  renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true })
   renderer.setSize(container.clientWidth, container.clientHeight)
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
   renderer.shadowMap.enabled = true

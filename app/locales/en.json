@@ -81,6 +81,9 @@
     "copyMessage": "Copy Message",
     "copied": "Copied!",
     "resetCamera": "Reset View",
+    "saveImage": "Save 3D Image",
+    "saveGlb": "Download 3D (.glb)",
+    "shareImage": "Share 3D to WhatsApp",
     "close": "Back to Builder",
     "messagePreview": "WhatsApp Message Preview"
   },
