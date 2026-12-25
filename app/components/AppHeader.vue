@@ -9,21 +9,18 @@
     ]"
   >
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
-      <!-- Brand -->
-      <NuxtLink to="/" class="flex items-center gap-3 group shrink-0">
-        <div
-          class="w-10 h-10 rounded-xl bg-[#2A221B] dark:bg-[#D5B173] text-[#F8F5F0] dark:text-[#141210] flex items-center justify-center font-bold text-lg tracking-tight transition-transform duration-300 group-hover:scale-105"
-        >
-          RS
-        </div>
-        <div class="flex flex-col">
-          <span class="font-bold text-lg leading-tight text-[#1E1B18] dark:text-[#F4EFE8]">
-            {{ t('brand.name') }}
-          </span>
-          <span class="text-[11px] text-[#7A6E62] dark:text-[#A3988C] leading-tight">
-            {{ t('brand.tagline') }}
-          </span>
-        </div>
+      <!-- Brand Logo (Adaptive Light / Dark Mode) -->
+      <NuxtLink to="/" class="flex items-center group shrink-0" :aria-label="t('brand.name')">
+        <img
+          src="/images/logo-light.png"
+          :alt="t('brand.name')"
+          class="h-9 sm:h-10 w-auto object-contain dark:hidden transition-transform duration-300 group-hover:scale-[1.03]"
+        />
+        <img
+          src="/images/logo-dark.png"
+          :alt="t('brand.name')"
+          class="h-9 sm:h-10 w-auto object-contain hidden dark:block transition-transform duration-300 group-hover:scale-[1.03]"
+        />
       </NuxtLink>
 
       <!-- Desktop Nav -->
