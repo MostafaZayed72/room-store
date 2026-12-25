@@ -84,26 +84,17 @@
               ]"
             >
               <div class="grid grid-cols-1 sm:grid-cols-12">
-                <!-- Product Image with Live Color-Adaptive Tint -->
-                <div class="sm:col-span-5 relative aspect-square sm:aspect-auto bg-[#F2ECE3] dark:bg-[#241F1B] overflow-hidden">
-                  <img
-                    :src="product.image"
-                    :alt="locale === 'ar' ? product.nameAr : product.nameEn"
-                    class="w-full h-full object-cover"
-                  />
-                  <!-- Live Color Tint Layer (updates automatically on swatch or custom picker change) -->
-                  <div
-                    class="absolute inset-0 pointer-events-none transition-colors duration-300 mix-blend-color opacity-70"
-                    :style="{ backgroundColor: getPreviewColor(product).hex }"
-                  />
-                  <div
-                    class="absolute inset-0 pointer-events-none transition-colors duration-300 mix-blend-soft-light opacity-30"
-                    :style="{ backgroundColor: getPreviewColor(product).hex }"
+                <!-- Live Color-Adaptive Furniture Preview (Background stays fixed, only furniture changes color) -->
+                <div class="sm:col-span-5 relative aspect-square sm:aspect-auto bg-[#F3EDE4] dark:bg-[#231E1A] overflow-hidden">
+                  <FurniturePreviewSvg
+                    :category="product.category"
+                    :style-name="product.style"
+                    :color="getPreviewColor(product)"
                   />
 
                   <!-- Live Finish Swatch Indicator -->
                   <div
-                    class="absolute bottom-3 px-2.5 py-1 rounded-full bg-white/92 dark:bg-[#141210]/88 backdrop-blur-sm border border-[#E5DDD0] dark:border-[#332C25] flex items-center gap-1.5 text-[11px] font-medium text-[#2A221B] dark:text-[#EAE3D8] shadow-sm"
+                    class="absolute bottom-3 px-2.5 py-1 rounded-full bg-white/92 dark:bg-[#141210]/88 backdrop-blur-sm border border-[#E5DDD0] dark:border-[#332C25] flex items-center gap-1.5 text-[11px] font-medium text-[#2A221B] dark:text-[#EAE3D8] shadow-sm z-20"
                     :class="isRtl ? 'right-3' : 'left-3'"
                   >
                     <span

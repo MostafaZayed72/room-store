@@ -47,6 +47,41 @@
             </button>
           </div>
         </div>
+
+        <!-- Bottom Rotation Controls (Left / Auto-Spin / Right) -->
+        <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 px-3 py-2 rounded-2xl bg-white/85 dark:bg-[#141210]/85 backdrop-blur-md border border-[#E5DDD0] dark:border-[#2E2822] shadow-md">
+          <button
+            id="rotate-left-btn"
+            type="button"
+            @click="rotateRoom(-0.45)"
+            class="p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 text-[#2A221B] dark:text-[#EAE3D8] transition-colors cursor-pointer"
+            title="Rotate Left"
+          >
+            <RotateCcw class="w-4 h-4" />
+          </button>
+          <button
+            id="auto-rotate-btn"
+            type="button"
+            @click="toggleAutoRotate"
+            :class="[
+              'px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer',
+              autoRotate
+                ? 'bg-[#9A6B3B] dark:bg-[#D5B173] text-white dark:text-[#141210]'
+                : 'text-[#2A221B] dark:text-[#EAE3D8] hover:bg-black/5 dark:hover:bg-white/10',
+            ]"
+          >
+            360°
+          </button>
+          <button
+            id="rotate-right-btn"
+            type="button"
+            @click="rotateRoom(0.45)"
+            class="p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 text-[#2A221B] dark:text-[#EAE3D8] transition-colors cursor-pointer"
+            title="Rotate Right"
+          >
+            <RotateCw class="w-4 h-4" />
+          </button>
+        </div>
       </div>
 
       <!-- Summary & WhatsApp Export Sidebar -->
@@ -133,7 +168,7 @@
 <script setup lang="ts">
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
-import { X, RotateCcw, MessageCircle, Copy, Check } from 'lucide-vue-next'
+import { X, RotateCcw, RotateCw, MessageCircle, Copy, Check } from 'lucide-vue-next'
 
 defineEmits<{ close: [] }>()
 
@@ -144,6 +179,7 @@ const { selectedPieces, selectedList, totalPrice, formatPrice, buildWhatsAppMess
 
 const canvasContainer = ref<HTMLDivElement | null>(null)
 const copied = ref(false)
+const autoRotate = ref(false)
 
 const whatsappText = computed(() => buildWhatsAppMessage())
 
@@ -168,9 +204,27 @@ let furnitureGroup: THREE.Group
 
 const resetCamera = () => {
   if (!camera || !controls) return
+  autoRotate.value = false
+  controls.autoRotate = false
   camera.position.set(5.4, 4.1, 6.2)
   controls.target.set(0, 0.9, 0)
   controls.update()
+}
+
+const rotateRoom = (angleDelta: number) => {
+  if (!camera || !controls) return
+  const offset = camera.position.clone().sub(controls.target)
+  offset.applyAxisAngle(new THREE.Vector3(0, 1, 0), angleDelta)
+  camera.position.copy(controls.target).add(offset)
+  controls.update()
+}
+
+const toggleAutoRotate = () => {
+  autoRotate.value = !autoRotate.value
+  if (controls) {
+    controls.autoRotate = autoRotate.value
+    controls.autoRotateSpeed = 2.0
+  }
 }
 
 const buildRoomShell = (targetScene: THREE.Scene) => {
