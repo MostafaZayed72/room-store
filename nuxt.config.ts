@@ -28,8 +28,33 @@ export default defineNuxtConfig({
           content:
             'روم ستور — معرض أثاث عصري وباني أوضة تفاعلي ثلاثي الأبعاد لتصميم غرفتك بالقطع والألوان التي تناسب ذوقك.',
         },
+        { property: 'og:type', content: 'website' },
+        { property: 'og:site_name', content: 'روم ستور | Room Store' },
+        { property: 'og:url', content: 'https://room-store-beta.vercel.app/' },
+        { property: 'og:title', content: 'روم ستور | Room Store — باني الأوضة التفاعلي' },
+        {
+          property: 'og:description',
+          content:
+            'روم ستور — معرض أثاث عصري وباني أوضة تفاعلي ثلاثي الأبعاد لتصميم غرفتك بالقطع والألوان التي تناسب ذوقك.',
+        },
+        { property: 'og:image', content: 'https://room-store-beta.vercel.app/images/og-logo.jpg' },
+        { property: 'og:image:secure_url', content: 'https://room-store-beta.vercel.app/images/og-logo.jpg' },
+        { property: 'og:image:type', content: 'image/jpeg' },
+        { property: 'og:image:width', content: '1200' },
+        { property: 'og:image:height', content: '630' },
+        { property: 'og:image:alt', content: 'Room Store — Furniture & More' },
+        { name: 'twitter:card', content: 'summary_large_image' },
+        { name: 'twitter:title', content: 'روم ستور | Room Store — باني الأوضة التفاعلي' },
+        {
+          name: 'twitter:description',
+          content:
+            'روم ستور — معرض أثاث عصري وباني أوضة تفاعلي ثلاثي الأبعاد لتصميم غرفتك بالقطع والألوان التي تناسب ذوقك.',
+        },
+        { name: 'twitter:image', content: 'https://room-store-beta.vercel.app/images/og-logo.jpg' },
       ],
       link: [
+        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
+        { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         {
