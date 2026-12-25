@@ -91,8 +91,8 @@
             <h3 class="text-base font-bold text-[#1E1B18] dark:text-[#F4EFE8]">
               {{ t('visualizer.selectedList') }}
             </h3>
-            <span class="text-sm font-bold text-[#9A6B3B] dark:text-[#D5B173]">
-              {{ formatPrice(totalPrice) }} {{ t('common.currency') }}
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F4ECE0] dark:bg-[#2A231C] text-[#9A6B3B] dark:text-[#D5B173]">
+              {{ selectedList.length }} {{ t('builder.piecesCount') }}
             </span>
           </div>
 
@@ -174,7 +174,7 @@ defineEmits<{ close: [] }>()
 
 const { t, locale } = useI18n()
 const { isDark } = useTheme()
-const { selectedPieces, selectedList, totalPrice, formatPrice, buildWhatsAppMessage, buildWhatsAppUrl } =
+const { selectedPieces, selectedList, buildWhatsAppMessage, buildWhatsAppUrl } =
   useRoomBuilder()
 
 const canvasContainer = ref<HTMLDivElement | null>(null)

@@ -114,9 +114,6 @@
                     <p class="text-xs text-[#7A6E62] dark:text-[#9E9387] mt-1">
                       {{ t('builder.dimensionsLabel') }} {{ product.dimensions }}
                     </p>
-                    <div class="text-lg font-bold text-[#9A6B3B] dark:text-[#D5B173] mt-2">
-                      {{ formatPrice(product.price) }} {{ t('common.currency') }}
-                    </div>
 
                     <!-- Color Swatches + Custom Color Picker Square -->
                     <div class="mt-3">
@@ -266,9 +263,6 @@
                     >
                       {{ getCategoryName(item.category) }}
                     </button>
-                    <span class="text-xs font-bold text-[#1E1B18] dark:text-[#F4EFE8]">
-                      {{ formatPrice(item.product.price) }} {{ t('common.currency') }}
-                    </span>
                   </div>
                   <p class="text-sm font-semibold text-[#1E1B18] dark:text-[#F4EFE8] truncate">
                     {{ locale === 'ar' ? item.product.nameAr : item.product.nameEn }}
@@ -324,17 +318,8 @@
               </div>
             </div>
 
-            <!-- Total & Actions -->
+            <!-- Actions -->
             <div class="pt-4 border-t border-[#E5DDD0] dark:border-[#2C2620] space-y-3">
-              <div class="flex items-center justify-between">
-                <span class="text-sm text-[#6E6358] dark:text-[#A3988C]">
-                  {{ t('builder.totalPrice') }}
-                </span>
-                <span class="text-xl font-bold text-[#1E1B18] dark:text-[#F4EFE8]">
-                  {{ formatPrice(totalPrice) }} {{ t('common.currency') }}
-                </span>
-              </div>
-
               <!-- Visualize 3D Button -->
               <button
                 id="visualize-room-btn"
@@ -405,13 +390,11 @@ const {
   selectedPieces,
   selectedList,
   selectedCount,
-  totalPrice,
   selectPiece,
   updateColor,
   removePiece,
   clearRoom,
   loadPreset,
-  formatPrice,
   buildWhatsAppUrl,
 } = useRoomBuilder()
 

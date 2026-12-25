@@ -189,14 +189,9 @@
               </div>
 
               <div class="pt-4 border-t border-[#EFE9DF] dark:border-[#2C2620] flex items-center justify-between gap-3">
-                <div>
-                  <span class="text-xs text-[#7A6E62] dark:text-[#9E9387] block">
-                    {{ t('readyRooms.includes') }}
-                  </span>
-                  <span class="text-lg sm:text-xl font-bold text-[#9A6B3B] dark:text-[#D5B173]">
-                    {{ formatPrice(room.price) }} {{ t('readyRooms.currency') }}
-                  </span>
-                </div>
+                <span class="text-xs font-medium text-[#7A6E62] dark:text-[#9E9387]">
+                  {{ t('readyRooms.includes') }}
+                </span>
 
                 <NuxtLink
                   :id="`customize-room-${room.id}`"
@@ -263,7 +258,7 @@ import {
 } from 'lucide-vue-next'
 
 const { t, locale, isRtl } = useI18n()
-const { readyRooms, formatPrice } = useRoomBuilder()
+const { readyRooms } = useRoomBuilder()
 
 const heroSlides = [
   {

@@ -87,13 +87,6 @@ export function useRoomBuilder() {
 
   const selectedList = computed(() => Object.values(selectedPieces.value))
   const selectedCount = computed(() => selectedList.value.length)
-  const totalPrice = computed(() =>
-    selectedList.value.reduce((sum, item) => sum + item.product.price, 0),
-  )
-
-  const formatPrice = (amount: number) => {
-    return new Intl.NumberFormat(locale.value === 'ar' ? 'ar-EG' : 'en-US').format(amount)
-  }
 
   const buildWhatsAppMessage = () => {
     const isAr = locale.value === 'ar'
@@ -112,18 +105,12 @@ export function useRoomBuilder() {
       const catName = cat ? (isAr ? cat.nameAr : cat.nameEn) : item.category
       const prodName = isAr ? item.product.nameAr : item.product.nameEn
       const colorName = isAr ? item.color.nameAr : item.color.nameEn
-      const priceStr = formatPrice(item.product.price)
-      const curr = isAr ? 'ج.م' : 'EGP'
       return isAr
-        ? `${idx + 1}. ${catName}: ${prodName} — اللون: ${colorName} (${priceStr} ${curr})`
-        : `${idx + 1}. ${catName}: ${prodName} — Color: ${colorName} (${priceStr} ${curr})`
+        ? `${idx + 1}. ${catName}: ${prodName} — اللون: ${colorName}`
+        : `${idx + 1}. ${catName}: ${prodName} — Color: ${colorName}`
     })
 
-    const totalLine = isAr
-      ? `\nالإجمالي التقديري: ${formatPrice(totalPrice.value)} ج.م`
-      : `\nEstimated Total: ${formatPrice(totalPrice.value)} EGP`
-
-    return `${header}\n\n${lines.join('\n')}${totalLine}`
+    return `${header}\n\n${lines.join('\n')}`
   }
 
   const buildWhatsAppUrl = () => {
@@ -138,13 +125,11 @@ export function useRoomBuilder() {
     selectedPieces,
     selectedList,
     selectedCount,
-    totalPrice,
     selectPiece,
     updateColor,
     removePiece,
     clearRoom,
     loadPreset,
-    formatPrice,
     buildWhatsAppMessage,
     buildWhatsAppUrl,
   }
