@@ -227,12 +227,36 @@ const toggleAutoRotate = () => {
   }
 }
 
+const createWoodTexture = (hex: string) => {
+  const c = document.createElement('canvas')
+  c.width = 256
+  c.height = 256
+  const ctx = c.getContext('2d')!
+  ctx.fillStyle = hex
+  ctx.fillRect(0, 0, 256, 256)
+
+  // Subtle realistic wood grain streaks
+  for (let i = 0; i < 140; i++) {
+    const x = Math.random() * 256
+    const w = 1 + Math.random() * 2.5
+    ctx.fillStyle = i % 2 === 0 ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.04)'
+    ctx.fillRect(x, 0, w, 256)
+  }
+  const tex = new THREE.CanvasTexture(c)
+  tex.wrapS = THREE.RepeatWrapping
+  tex.wrapT = THREE.RepeatWrapping
+  tex.colorSpace = THREE.SRGBColorSpace
+  return tex
+}
+
 const buildRoomShell = (targetScene: THREE.Scene) => {
+  const floorTex = createWoodTexture(isDark.value ? '#332A22' : '#D4BFA6')
+  floorTex.repeat.set(3, 3)
   const floorGeo = new THREE.BoxGeometry(7.2, 0.12, 6.4)
   const floorMat = new THREE.MeshStandardMaterial({
-    color: isDark.value ? 0x2c251f : 0xdccbb5,
-    roughness: 0.78,
-    metalness: 0.05,
+    map: floorTex,
+    roughness: 0.72,
+    metalness: 0.04,
   })
   const floor = new THREE.Mesh(floorGeo, floorMat)
   floor.position.set(0, -0.06, 0)
@@ -240,17 +264,17 @@ const buildRoomShell = (targetScene: THREE.Scene) => {
   targetScene.add(floor)
 
   // Soft woven rug under center
-  const rugGeo = new THREE.BoxGeometry(3.6, 0.02, 2.8)
+  const rugGeo = new THREE.BoxGeometry(3.6, 0.025, 2.8)
   const rugMat = new THREE.MeshStandardMaterial({
     color: isDark.value ? 0x3b3530 : 0xefe9df,
-    roughness: 0.95,
+    roughness: 0.96,
   })
   const rug = new THREE.Mesh(rugGeo, rugMat)
-  rug.position.set(0, 0.01, 0.35)
+  rug.position.set(0, 0.012, 0.35)
   rug.receiveShadow = true
   targetScene.add(rug)
 
-  // Back wall
+  // Back wall + baseboard
   const wallMat = new THREE.MeshStandardMaterial({
     color: isDark.value ? 0x24201c : 0xf2ece3,
     roughness: 0.9,
@@ -265,12 +289,28 @@ const buildRoomShell = (targetScene: THREE.Scene) => {
   leftWall.position.set(-3.53, 1.6, 0)
   leftWall.receiveShadow = true
   targetScene.add(leftWall)
+
+  // Baseboard trim
+  const trimMat = new THREE.MeshStandardMaterial({
+    color: isDark.value ? 0x1a1714 : 0xe4ddd2,
+    roughness: 0.6,
+  })
+  const trimBack = new THREE.Mesh(new THREE.BoxGeometry(7.1, 0.12, 0.03), trimMat)
+  trimBack.position.set(0, 0.06, -3.05)
+  targetScene.add(trimBack)
+  const trimLeft = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.12, 6.3), trimMat)
+  trimLeft.position.set(-3.45, 0.06, 0)
+  targetScene.add(trimLeft)
 }
 
 const createWardrobeMesh = (mainHex: string, accentHex: string) => {
   const group = new THREE.Group()
-  const mainMat = new THREE.MeshStandardMaterial({ color: mainHex, roughness: 0.55, metalness: 0.08 })
-  const accentMat = new THREE.MeshStandardMaterial({ color: accentHex, roughness: 0.3, metalness: 0.65 })
+  const mainMat = new THREE.MeshStandardMaterial({
+    map: createWoodTexture(mainHex),
+    roughness: 0.52,
+    metalness: 0.06,
+  })
+  const accentMat = new THREE.MeshStandardMaterial({ color: accentHex, roughness: 0.28, metalness: 0.72 })
 
   const body = new THREE.Mesh(new THREE.BoxGeometry(1.75, 2.25, 0.62), mainMat)
   body.position.y = 1.125
@@ -301,7 +341,7 @@ const createWardrobeMesh = (mainHex: string, accentHex: string) => {
 
 const createBedMesh = (mainHex: string, accentHex: string) => {
   const group = new THREE.Group()
-  const frameMat = new THREE.MeshStandardMaterial({ color: mainHex, roughness: 0.6, metalness: 0.06 })
+  const frameMat = new THREE.MeshStandardMaterial({ map: createWoodTexture(mainHex), roughness: 0.6, metalness: 0.06 })
   const fabricMat = new THREE.MeshStandardMaterial({ color: accentHex, roughness: 0.85 })
   const sheetMat = new THREE.MeshStandardMaterial({ color: 0xf5f1ea, roughness: 0.9 })
 
@@ -350,7 +390,7 @@ const createBedMesh = (mainHex: string, accentHex: string) => {
 
 const createNightstandMesh = (mainHex: string, accentHex: string) => {
   const group = new THREE.Group()
-  const mainMat = new THREE.MeshStandardMaterial({ color: mainHex, roughness: 0.58 })
+  const mainMat = new THREE.MeshStandardMaterial({ map: createWoodTexture(mainHex), roughness: 0.58 })
   const accentMat = new THREE.MeshStandardMaterial({ color: accentHex, roughness: 0.3, metalness: 0.65 })
 
   const box = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.48, 0.45), mainMat)
@@ -401,7 +441,7 @@ const createNightstandMesh = (mainHex: string, accentHex: string) => {
 
 const createDresserMesh = (mainHex: string, accentHex: string) => {
   const group = new THREE.Group()
-  const mainMat = new THREE.MeshStandardMaterial({ color: mainHex, roughness: 0.55 })
+  const mainMat = new THREE.MeshStandardMaterial({ map: createWoodTexture(mainHex), roughness: 0.55 })
   const accentMat = new THREE.MeshStandardMaterial({ color: accentHex, roughness: 0.3, metalness: 0.6 })
 
   const top = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.24, 0.48), mainMat)
@@ -451,7 +491,7 @@ const createDresserMesh = (mainHex: string, accentHex: string) => {
 
 const createVitrineMesh = (mainHex: string, accentHex: string) => {
   const group = new THREE.Group()
-  const mainMat = new THREE.MeshStandardMaterial({ color: mainHex, roughness: 0.5 })
+  const mainMat = new THREE.MeshStandardMaterial({ map: createWoodTexture(mainHex), roughness: 0.5 })
   const glassMat = new THREE.MeshStandardMaterial({
     color: 0xdce6ea,
     transparent: true,

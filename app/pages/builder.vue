@@ -84,12 +84,13 @@
               ]"
             >
               <div class="grid grid-cols-1 sm:grid-cols-12">
-                <!-- Live Color-Adaptive Furniture Preview (Background stays fixed, only furniture changes color) -->
-                <div class="sm:col-span-5 relative aspect-square sm:aspect-auto bg-[#F3EDE4] dark:bg-[#231E1A] overflow-hidden">
-                  <FurniturePreviewSvg
-                    :category="product.category"
-                    :style-name="product.style"
-                    :color="getPreviewColor(product)"
+                <!-- Photorealistic Furniture Preview (Background stays fixed, only furniture changes color) -->
+                <div class="sm:col-span-5 relative aspect-square sm:aspect-auto bg-[#EAE4DA] dark:bg-[#221D19] overflow-hidden">
+                  <FurniturePhotoPreview
+                    :src="product.image"
+                    :alt="locale === 'ar' ? product.nameAr : product.nameEn"
+                    :target-hex="getPreviewColor(product).hex"
+                    :default-hex="product.colors[0]?.hex"
                   />
 
                   <!-- Live Finish Swatch Indicator -->
