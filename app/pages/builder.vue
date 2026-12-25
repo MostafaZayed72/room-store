@@ -34,7 +34,7 @@
 
       <!-- Main Builder Grid: Sidebar + Products + Live Preview -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-        <!-- Categories Sidebar (Horizontal on mobile, Vertical on desktop) -->
+        <!-- Categories Sidebar -->
         <aside class="lg:col-span-3 lg:sticky lg:top-24" data-aos="fade-up">
           <div class="p-3 sm:p-4 rounded-3xl bg-white dark:bg-[#1C1815] border border-[#E5DDD0] dark:border-[#2C2620] shadow-sm">
             <h2 class="hidden lg:block text-xs font-semibold uppercase tracking-wider text-[#7A6E62] dark:text-[#9E9387] px-3 mb-3">
@@ -84,16 +84,26 @@
               ]"
             >
               <div class="grid grid-cols-1 sm:grid-cols-12">
-                <!-- Product Image + Live Color Badge -->
+                <!-- Product Image with Live Color-Adaptive Tint -->
                 <div class="sm:col-span-5 relative aspect-square sm:aspect-auto bg-[#F2ECE3] dark:bg-[#241F1B] overflow-hidden">
                   <img
                     :src="product.image"
                     :alt="locale === 'ar' ? product.nameAr : product.nameEn"
                     class="w-full h-full object-cover"
                   />
+                  <!-- Live Color Tint Layer (updates automatically on swatch or custom picker change) -->
+                  <div
+                    class="absolute inset-0 pointer-events-none transition-colors duration-300 mix-blend-color opacity-70"
+                    :style="{ backgroundColor: getPreviewColor(product).hex }"
+                  />
+                  <div
+                    class="absolute inset-0 pointer-events-none transition-colors duration-300 mix-blend-soft-light opacity-30"
+                    :style="{ backgroundColor: getPreviewColor(product).hex }"
+                  />
+
                   <!-- Live Finish Swatch Indicator -->
                   <div
-                    class="absolute bottom-3 px-2.5 py-1 rounded-full bg-white/90 dark:bg-[#141210]/85 backdrop-blur-sm border border-[#E5DDD0] dark:border-[#332C25] flex items-center gap-1.5 text-[11px] font-medium text-[#2A221B] dark:text-[#EAE3D8]"
+                    class="absolute bottom-3 px-2.5 py-1 rounded-full bg-white/92 dark:bg-[#141210]/88 backdrop-blur-sm border border-[#E5DDD0] dark:border-[#332C25] flex items-center gap-1.5 text-[11px] font-medium text-[#2A221B] dark:text-[#EAE3D8] shadow-sm"
                     :class="isRtl ? 'right-3' : 'left-3'"
                   >
                     <span
@@ -104,14 +114,12 @@
                   </div>
                 </div>
 
-                <!-- Details & Swatches -->
+                <!-- Details, Swatches & Custom Color Picker -->
                 <div class="sm:col-span-7 p-5 flex flex-col justify-between gap-4">
                   <div>
-                    <div class="flex items-start justify-between gap-2">
-                      <h3 class="text-base sm:text-lg font-bold text-[#1E1B18] dark:text-[#F4EFE8]">
-                        {{ locale === 'ar' ? product.nameAr : product.nameEn }}
-                      </h3>
-                    </div>
+                    <h3 class="text-base sm:text-lg font-bold text-[#1E1B18] dark:text-[#F4EFE8]">
+                      {{ locale === 'ar' ? product.nameAr : product.nameEn }}
+                    </h3>
                     <p class="text-xs text-[#7A6E62] dark:text-[#9E9387] mt-1">
                       {{ t('builder.dimensionsLabel') }} {{ product.dimensions }}
                     </p>
@@ -119,7 +127,7 @@
                       {{ formatPrice(product.price) }} {{ t('common.currency') }}
                     </div>
 
-                    <!-- Color Swatches -->
+                    <!-- Color Swatches + Custom Color Picker Square -->
                     <div class="mt-3">
                       <span class="text-xs font-medium text-[#6E6358] dark:text-[#A3988C] block mb-2">
                         {{ t('builder.colorLabel') }}
@@ -127,7 +135,9 @@
                           {{ locale === 'ar' ? getPreviewColor(product).nameAr : getPreviewColor(product).nameEn }}
                         </strong>
                       </span>
+
                       <div class="flex flex-wrap items-center gap-2">
+                        <!-- Preset Swatches -->
                         <button
                           v-for="color in product.colors"
                           :key="color.id"
@@ -143,6 +153,35 @@
                           ]"
                           :style="{ backgroundColor: color.hex }"
                         />
+
+                        <!-- Custom Color Picker Square -->
+                        <label
+                          :for="`color-picker-${product.id}`"
+                          :title="t('builder.pickCustomColor')"
+                          :class="[
+                            'relative inline-flex items-center gap-1.5 px-2.5 h-7 rounded-lg border text-[11px] font-semibold cursor-pointer transition-all',
+                            getPreviewColor(product).id.startsWith('custom-')
+                              ? 'border-[#9A6B3B] dark:border-[#D5B173] bg-[#F4ECE0] dark:bg-[#2A231C] text-[#2A221B] dark:text-[#F4EFE8] ring-2 ring-[#9A6B3B]/25'
+                              : 'border-[#DED5C8] dark:border-[#332C25] bg-[#F8F5F0] dark:bg-[#241F1B] text-[#5C5349] dark:text-[#CFC6BA] hover:border-[#9A6B3B]',
+                          ]"
+                        >
+                          <span
+                            class="w-3.5 h-3.5 rounded-sm border border-black/20 shrink-0"
+                            :style="{
+                              background: getPreviewColor(product).id.startsWith('custom-')
+                                ? getPreviewColor(product).hex
+                                : 'conic-gradient(from 0deg, #ef4444, #eab308, #22c55e, #3b82f6, #a855f7, #ef4444)',
+                            }"
+                          />
+                          <span>{{ t('builder.pickCustomColor') }}</span>
+                          <input
+                            :id="`color-picker-${product.id}`"
+                            type="color"
+                            :value="getPreviewColor(product).hex"
+                            @input="handleCustomColorInput(product, ($event.target as HTMLInputElement).value)"
+                            class="sr-only"
+                          />
+                        </label>
                       </div>
                     </div>
                   </div>
@@ -216,9 +255,9 @@
                 :key="item.category"
                 class="p-3 rounded-2xl bg-[#F8F5F0] dark:bg-[#141210] border border-[#E5DDD0] dark:border-[#2C2620] flex items-center gap-3"
               >
-                <!-- Live Color + Thumbnail -->
+                <!-- Live Color Swatch -->
                 <div
-                  class="w-12 h-12 rounded-xl shrink-0 relative overflow-hidden border border-black/10 flex items-end justify-end p-1"
+                  class="w-12 h-12 rounded-xl shrink-0 relative overflow-hidden border border-black/10 flex items-end justify-end p-1 transition-colors duration-200"
                   :style="{ backgroundColor: item.color.hex }"
                 >
                   <span
@@ -243,8 +282,8 @@
                   <p class="text-sm font-semibold text-[#1E1B18] dark:text-[#F4EFE8] truncate">
                     {{ locale === 'ar' ? item.product.nameAr : item.product.nameEn }}
                   </p>
-                  <!-- Inline Color Switcher -->
-                  <div class="flex items-center gap-1.5 mt-1.5">
+                  <!-- Inline Color Switcher + Custom Color Picker -->
+                  <div class="flex items-center gap-1.5 mt-1.5 flex-wrap">
                     <button
                       v-for="c in item.product.colors"
                       :key="c.id"
@@ -259,6 +298,24 @@
                       ]"
                       :style="{ backgroundColor: c.hex }"
                     />
+                    <label
+                      :for="`preview-picker-${item.category}`"
+                      :title="t('builder.pickCustomColor')"
+                      class="w-4 h-4 rounded-sm border border-black/25 cursor-pointer shrink-0"
+                      :style="{
+                        background: item.color.id.startsWith('custom-')
+                          ? item.color.hex
+                          : 'conic-gradient(from 0deg, #ef4444, #eab308, #22c55e, #3b82f6, #a855f7, #ef4444)',
+                      }"
+                    >
+                      <input
+                        :id="`preview-picker-${item.category}`"
+                        type="color"
+                        :value="item.color.hex"
+                        @input="handleCustomColorInput(item.product, ($event.target as HTMLInputElement).value)"
+                        class="sr-only"
+                      />
+                    </label>
                     <span class="text-[11px] text-[#6E6358] dark:text-[#A3988C] ms-1 truncate">
                       {{ locale === 'ar' ? item.color.nameAr : item.color.nameEn }}
                     </span>
@@ -369,7 +426,7 @@ const {
 
 const route = useRoute()
 const activeCategory = ref('wardrobe')
-const previewColors = ref<Record<string, string>>({})
+const previewColors = ref<Record<string, ProductColor>>({})
 const showVisualizer = ref(false)
 const presetBanner = ref(false)
 
@@ -412,14 +469,27 @@ const getPreviewColor = (product: Product): ProductColor => {
   if (selected && selected.product.id === product.id) {
     return selected.color
   }
-  const colorId = previewColors.value[product.id]
-  return product.colors.find((c) => c.id === colorId) || product.colors[0]!
+  return previewColors.value[product.id] || product.colors[0]!
 }
 
 const handleSwatchClick = (product: Product, color: ProductColor) => {
-  previewColors.value[product.id] = color.id
+  previewColors.value[product.id] = color
   if (selectedPieces.value[product.category]?.product.id === product.id) {
     updateColor(product.category, color)
+  }
+}
+
+const handleCustomColorInput = (product: Product, hex: string) => {
+  const customColor: ProductColor = {
+    id: `custom-${hex.replace('#', '')}`,
+    nameAr: `${t('builder.customColor')} (${hex.toUpperCase()})`,
+    nameEn: `${t('builder.customColor')} (${hex.toUpperCase()})`,
+    hex,
+    accentHex: '#C8A46B',
+  }
+  previewColors.value[product.id] = customColor
+  if (selectedPieces.value[product.category]?.product.id === product.id) {
+    updateColor(product.category, customColor)
   }
 }
 

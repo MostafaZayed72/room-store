@@ -59,6 +59,8 @@
     "removePiece": "Remove",
     "swapHint": "Pick another piece to swap",
     "colorLabel": "Finish:",
+    "customColor": "Custom Color",
+    "pickCustomColor": "Pick Shade",
     "dimensionsLabel": "Dimensions:",
     "previewTitle": "Current Room Preview",
     "emptyPreviewTitle": "Your room is empty",

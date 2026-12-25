@@ -59,6 +59,8 @@
     "removePiece": "إزالة",
     "swapHint": "اختر قطعة أخرى للاستبدال",
     "colorLabel": "درجة اللون:",
+    "customColor": "لون مخصص",
+    "pickCustomColor": "اختر لونك",
     "dimensionsLabel": "المقاسات:",
     "previewTitle": "معاينة الأوضة الحالية",
     "emptyPreviewTitle": "أوضتك لسه فاضية",

@@ -40,3 +40,17 @@
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(138, 109, 75, 0.6);
 }
+
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.1);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 7s ease-out forwards;
+}
+

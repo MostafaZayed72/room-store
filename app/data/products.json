@@ -107,7 +107,7 @@
       "nameEn": "Kyoto Sliding Wardrobe",
       "dimensions": "225 × 200 × 62 cm",
       "price": 27900,
-      "image": "/images/prod-wardrobe.jpg",
+      "image": "/images/prod-wardrobe-sliding.jpg",
       "style": "sliding",
       "colors": [
         { "id": "oak-natural", "nameAr": "بلوط طبيعي", "nameEn": "Natural Oak", "hex": "#C29B70", "accentHex": "#4B3A2C" },
@@ -122,8 +122,8 @@
       "nameEn": "Atelier Mirror Wardrobe",
       "dimensions": "230 × 190 × 60 cm",
       "price": 29500,
-      "image": "/images/prod-wardrobe.jpg",
-      "style": "tall-hinged",
+      "image": "/images/prod-wardrobe-mirror.jpg",
+      "style": "mirror",
       "colors": [
         { "id": "matte-ivory", "nameAr": "أوف وايت مطفي", "nameEn": "Matte Ivory", "hex": "#EAE4DA", "accentHex": "#C5A065" },
         { "id": "sage-olive", "nameAr": "زيتوني هادئ", "nameEn": "Muted Olive", "hex": "#6E7565", "accentHex": "#D4B483" },
@@ -137,7 +137,7 @@
       "nameEn": "Nordic 2-Door Wardrobe",
       "dimensions": "210 × 140 × 58 cm",
       "price": 19800,
-      "image": "/images/prod-wardrobe.jpg",
+      "image": "/images/prod-wardrobe-nordic.jpg",
       "style": "compact",
       "colors": [
         { "id": "ash-oak", "nameAr": "أش أبيض", "nameEn": "White Ash", "hex": "#D9CBB8", "accentHex": "#5C4B3B" },
@@ -152,8 +152,8 @@
       "nameEn": "Venice Fluted Wardrobe",
       "dimensions": "235 × 220 × 62 cm",
       "price": 33400,
-      "image": "/images/prod-wardrobe.jpg",
-      "style": "sliding",
+      "image": "/images/prod-wardrobe-fluted.jpg",
+      "style": "fluted",
       "colors": [
         { "id": "walnut-warm", "nameAr": "جوز دافئ", "nameEn": "Warm Walnut", "hex": "#653E28", "accentHex": "#D5B173" },
         { "id": "charcoal-ash", "nameAr": "رمادي فحمي", "nameEn": "Charcoal Ash", "hex": "#34373B", "accentHex": "#D5B173" },
@@ -167,8 +167,8 @@
       "nameEn": "Slim Modern Wardrobe",
       "dimensions": "215 × 150 × 55 cm",
       "price": 21200,
-      "image": "/images/prod-wardrobe.jpg",
-      "style": "compact",
+      "image": "/images/prod-wardrobe-nordic.jpg",
+      "style": "slim",
       "colors": [
         { "id": "sand-beige", "nameAr": "بيج رملي", "nameEn": "Sand Beige", "hex": "#D5C9B6", "accentHex": "#423930" },
         { "id": "oak-natural", "nameAr": "بلوط طبيعي", "nameEn": "Natural Oak", "hex": "#B58E65", "accentHex": "#2F2A25" },
@@ -197,7 +197,7 @@
       "nameEn": "Lyon Bouclé Bed 160cm",
       "dimensions": "205 × 165 × 110 cm",
       "price": 16900,
-      "image": "/images/prod-bed.jpg",
+      "image": "/images/room-bedroom.jpg",
       "style": "boucle",
       "colors": [
         { "id": "ivory-boucle", "nameAr": "عاجي بوكليه", "nameEn": "Ivory Bouclé", "hex": "#DFD6C7", "accentHex": "#EFE9DF" },
@@ -212,8 +212,8 @@
       "nameEn": "Roma King Timber Bed 200cm",
       "dimensions": "215 × 205 × 120 cm",
       "price": 22400,
-      "image": "/images/prod-bed.jpg",
-      "style": "platform",
+      "image": "/images/hero-showroom.jpg",
+      "style": "king-timber",
       "colors": [
         { "id": "smoked-walnut", "nameAr": "جوز مدخن", "nameEn": "Smoked Walnut", "hex": "#543829", "accentHex": "#D7CEC0" },
         { "id": "natural-teak", "nameAr": "تيك طبيعي", "nameEn": "Natural Teak", "hex": "#A8774E", "accentHex": "#ECE5D8" },
@@ -257,7 +257,7 @@
       "nameEn": "Solar Tall Display Vitrine",
       "dimensions": "215 × 95 × 42 cm",
       "price": 15400,
-      "image": "/images/prod-vitrine.jpg",
+      "image": "/images/room-vitrine.jpg",
       "style": "tall-glass",
       "colors": [
         { "id": "dark-espresso", "nameAr": "إسبريسو داكن", "nameEn": "Dark Espresso", "hex": "#3C2B22", "accentHex": "#C8A46B" },
@@ -272,7 +272,7 @@
       "nameEn": "Wide 3-Door Sideboard Vitrine",
       "dimensions": "195 × 150 × 45 cm",
       "price": 21900,
-      "image": "/images/prod-vitrine.jpg",
+      "image": "/images/room-dining.jpg",
       "style": "wide-vitrine",
       "colors": [
         { "id": "walnut-warm", "nameAr": "جوز دافئ", "nameEn": "Warm Walnut", "hex": "#6B442D", "accentHex": "#C8A46B" },
