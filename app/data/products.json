@@ -1,0 +1,359 @@
+{
+  "whatsappNumber": "201000000000",
+  "categories": [
+    {
+      "id": "wardrobe",
+      "nameAr": "دولاب",
+      "nameEn": "Wardrobe",
+      "icon": "DoorClosed"
+    },
+    {
+      "id": "bed",
+      "nameAr": "سرير",
+      "nameEn": "Bed",
+      "icon": "BedDouble"
+    },
+    {
+      "id": "dresser",
+      "nameAr": "تسريحة",
+      "nameEn": "Dresser",
+      "icon": "Sparkles"
+    },
+    {
+      "id": "nightstand",
+      "nameAr": "كومودينو",
+      "nameEn": "Nightstand",
+      "icon": "LampFloor"
+    },
+    {
+      "id": "vitrine",
+      "nameAr": "نيش",
+      "nameEn": "Vitrine",
+      "icon": "Archive"
+    }
+  ],
+  "readyRooms": [
+    {
+      "id": "opal-bedroom",
+      "tagAr": "غرف نوم",
+      "tagEn": "Bedroom",
+      "nameAr": "غرفة نوم أوبال الكاملة",
+      "nameEn": "Opal Complete Bedroom",
+      "descriptionAr": "توازن مثالي بين خشب الجوز الدافئ وتنجيد الكتان الطبيعي مع دولاب جرار واسع.",
+      "descriptionEn": "A warm balance of walnut veneer, natural linen upholstery, and a spacious sliding wardrobe.",
+      "price": 59400,
+      "image": "/images/room-bedroom.jpg",
+      "presetPieces": {
+        "wardrobe": { "productId": "w-1", "colorId": "walnut-warm" },
+        "bed": { "productId": "b-1", "colorId": "oak-linen" },
+        "dresser": { "productId": "d-1", "colorId": "ash-oak" },
+        "nightstand": { "productId": "n-1", "colorId": "walnut-warm" }
+      }
+    },
+    {
+      "id": "nora-dining",
+      "tagAr": "سفرة",
+      "tagEn": "Dining",
+      "nameAr": "جناح سفرة ونيش نورا",
+      "nameEn": "Nora Dining & Vitrine",
+      "descriptionAr": "تصميم معماري يجمع بين النيش الزجاجي المضاء والخطوط الهادئة لضيافة راقية.",
+      "descriptionEn": "Architectural proportions pairing an illuminated glass vitrine with clean warm-wood lines.",
+      "price": 35100,
+      "image": "/images/room-dining.jpg",
+      "presetPieces": {
+        "vitrine": { "productId": "v-1", "colorId": "smoked-walnut" },
+        "dresser": { "productId": "d-2", "colorId": "walnut-brass" },
+        "nightstand": { "productId": "n-2", "colorId": "smoked-walnut" }
+      }
+    },
+    {
+      "id": "sol-vitrine",
+      "tagAr": "نيش",
+      "tagEn": "Vitrine",
+      "nameAr": "ركن نيش وتخزين سول",
+      "nameEn": "Sol Vitrine & Storage",
+      "descriptionAr": "نيش عرض بزجاج شفاف وإضاءة دافئة مع وحدات تخزين متناغمة لغرف المعيشة.",
+      "descriptionEn": "Illuminated glass-door display vitrine paired with harmonious storage accents for living spaces.",
+      "price": 48850,
+      "image": "/images/room-vitrine.jpg",
+      "presetPieces": {
+        "vitrine": { "productId": "v-2", "colorId": "dark-espresso" },
+        "wardrobe": { "productId": "w-3", "colorId": "matte-ivory" },
+        "nightstand": { "productId": "n-3", "colorId": "matte-ivory" }
+      }
+    }
+  ],
+  "products": [
+    {
+      "id": "w-1",
+      "category": "wardrobe",
+      "nameAr": "دولاب ميلانو ٣ ضلفة",
+      "nameEn": "Milano 3-Door Wardrobe",
+      "dimensions": "220 × 180 × 60 cm",
+      "price": 24500,
+      "image": "/images/prod-wardrobe.jpg",
+      "style": "tall-hinged",
+      "colors": [
+        { "id": "walnut-warm", "nameAr": "جوز دافئ", "nameEn": "Warm Walnut", "hex": "#6E4730", "accentHex": "#C8A46B" },
+        { "id": "oak-natural", "nameAr": "بلوط طبيعي", "nameEn": "Natural Oak", "hex": "#B8916A", "accentHex": "#3A332C" },
+        { "id": "matte-ivory", "nameAr": "أوف وايت مطفي", "nameEn": "Matte Ivory", "hex": "#E7E1D6", "accentHex": "#B6915E" },
+        { "id": "charcoal-ash", "nameAr": "رمادي فحمي", "nameEn": "Charcoal Ash", "hex": "#3B3E42", "accentHex": "#C8A46B" }
+      ]
+    },
+    {
+      "id": "w-2",
+      "category": "wardrobe",
+      "nameAr": "دولاب كيوتو جرار",
+      "nameEn": "Kyoto Sliding Wardrobe",
+      "dimensions": "225 × 200 × 62 cm",
+      "price": 27900,
+      "image": "/images/prod-wardrobe.jpg",
+      "style": "sliding",
+      "colors": [
+        { "id": "oak-natural", "nameAr": "بلوط طبيعي", "nameEn": "Natural Oak", "hex": "#C29B70", "accentHex": "#4B3A2C" },
+        { "id": "smoked-walnut", "nameAr": "جوز مدخن", "nameEn": "Smoked Walnut", "hex": "#4E3427", "accentHex": "#D4B483" },
+        { "id": "sand-beige", "nameAr": "بيج رملي", "nameEn": "Sand Beige", "hex": "#D8CEBE", "accentHex": "#6E5A47" }
+      ]
+    },
+    {
+      "id": "w-3",
+      "category": "wardrobe",
+      "nameAr": "دولاب أتيليه بمرايا",
+      "nameEn": "Atelier Mirror Wardrobe",
+      "dimensions": "230 × 190 × 60 cm",
+      "price": 29500,
+      "image": "/images/prod-wardrobe.jpg",
+      "style": "tall-hinged",
+      "colors": [
+        { "id": "matte-ivory", "nameAr": "أوف وايت مطفي", "nameEn": "Matte Ivory", "hex": "#EAE4DA", "accentHex": "#C5A065" },
+        { "id": "sage-olive", "nameAr": "زيتوني هادئ", "nameEn": "Muted Olive", "hex": "#6E7565", "accentHex": "#D4B483" },
+        { "id": "walnut-warm", "nameAr": "جوز دافئ", "nameEn": "Warm Walnut", "hex": "#6E4730", "accentHex": "#C8A46B" }
+      ]
+    },
+    {
+      "id": "w-4",
+      "category": "wardrobe",
+      "nameAr": "دولاب نورديك ٢ ضلفة",
+      "nameEn": "Nordic 2-Door Wardrobe",
+      "dimensions": "210 × 140 × 58 cm",
+      "price": 19800,
+      "image": "/images/prod-wardrobe.jpg",
+      "style": "compact",
+      "colors": [
+        { "id": "ash-oak", "nameAr": "أش أبيض", "nameEn": "White Ash", "hex": "#D9CBB8", "accentHex": "#5C4B3B" },
+        { "id": "espresso", "nameAr": "إسبريسو داكن", "nameEn": "Dark Espresso", "hex": "#3B2B23", "accentHex": "#C8A46B" },
+        { "id": "slate-blue", "nameAr": "أزرق صخري", "nameEn": "Slate Blue", "hex": "#4B5A69", "accentHex": "#D4B483" }
+      ]
+    },
+    {
+      "id": "w-5",
+      "category": "wardrobe",
+      "nameAr": "دولاب فينيسيا الفاخر",
+      "nameEn": "Venice Fluted Wardrobe",
+      "dimensions": "235 × 220 × 62 cm",
+      "price": 33400,
+      "image": "/images/prod-wardrobe.jpg",
+      "style": "sliding",
+      "colors": [
+        { "id": "walnut-warm", "nameAr": "جوز دافئ", "nameEn": "Warm Walnut", "hex": "#653E28", "accentHex": "#D5B173" },
+        { "id": "charcoal-ash", "nameAr": "رمادي فحمي", "nameEn": "Charcoal Ash", "hex": "#34373B", "accentHex": "#D5B173" },
+        { "id": "cashmere", "nameAr": "كشمير دافئ", "nameEn": "Warm Cashmere", "hex": "#C9BEB0", "accentHex": "#57483A" }
+      ]
+    },
+    {
+      "id": "w-6",
+      "category": "wardrobe",
+      "nameAr": "دولاب مودرن سليم",
+      "nameEn": "Slim Modern Wardrobe",
+      "dimensions": "215 × 150 × 55 cm",
+      "price": 21200,
+      "image": "/images/prod-wardrobe.jpg",
+      "style": "compact",
+      "colors": [
+        { "id": "sand-beige", "nameAr": "بيج رملي", "nameEn": "Sand Beige", "hex": "#D5C9B6", "accentHex": "#423930" },
+        { "id": "oak-natural", "nameAr": "بلوط طبيعي", "nameEn": "Natural Oak", "hex": "#B58E65", "accentHex": "#2F2A25" },
+        { "id": "terracotta-clay", "nameAr": "طيني دافئ", "nameEn": "Warm Clay", "hex": "#9C6B56", "accentHex": "#E3D6C6" }
+      ]
+    },
+    {
+      "id": "b-1",
+      "category": "bed",
+      "nameAr": "سرير أوبال كابتونيه ١٨٠ سم",
+      "nameEn": "Opal Upholstered Bed 180cm",
+      "dimensions": "210 × 185 × 115 cm",
+      "price": 18500,
+      "image": "/images/prod-bed.jpg",
+      "style": "platform",
+      "colors": [
+        { "id": "oak-linen", "nameAr": "بلوط مع كتان كريمي", "nameEn": "Oak & Cream Linen", "hex": "#B88E63", "accentHex": "#EAE2D3" },
+        { "id": "walnut-taupe", "nameAr": "جوز مع توب", "nameEn": "Walnut & Taupe", "hex": "#6E4730", "accentHex": "#B9AEA0" },
+        { "id": "charcoal-velvet", "nameAr": "فحمي مع مخمل رمادي", "nameEn": "Charcoal & Velvet", "hex": "#3B3E42", "accentHex": "#7A7E85" }
+      ]
+    },
+    {
+      "id": "b-2",
+      "category": "bed",
+      "nameAr": "سرير ليون بوكليه ١٦٠ سم",
+      "nameEn": "Lyon Bouclé Bed 160cm",
+      "dimensions": "205 × 165 × 110 cm",
+      "price": 16900,
+      "image": "/images/prod-bed.jpg",
+      "style": "boucle",
+      "colors": [
+        { "id": "ivory-boucle", "nameAr": "عاجي بوكليه", "nameEn": "Ivory Bouclé", "hex": "#DFD6C7", "accentHex": "#EFE9DF" },
+        { "id": "sage-linen", "nameAr": "زيتوني مع كتان", "nameEn": "Sage & Linen", "hex": "#727968", "accentHex": "#DCE0D5" },
+        { "id": "camel-suede", "nameAr": "جملي دافئ", "nameEn": "Warm Camel", "hex": "#A97E58", "accentHex": "#D9C3AC" }
+      ]
+    },
+    {
+      "id": "b-3",
+      "category": "bed",
+      "nameAr": "سرير روما الخشبي ٢٠٠ سم",
+      "nameEn": "Roma King Timber Bed 200cm",
+      "dimensions": "215 × 205 × 120 cm",
+      "price": 22400,
+      "image": "/images/prod-bed.jpg",
+      "style": "platform",
+      "colors": [
+        { "id": "smoked-walnut", "nameAr": "جوز مدخن", "nameEn": "Smoked Walnut", "hex": "#543829", "accentHex": "#D7CEC0" },
+        { "id": "natural-teak", "nameAr": "تيك طبيعي", "nameEn": "Natural Teak", "hex": "#A8774E", "accentHex": "#ECE5D8" },
+        { "id": "matte-black", "nameAr": "أسود مطفي", "nameEn": "Matte Black", "hex": "#2A2B2E", "accentHex": "#C8C3BA" }
+      ]
+    },
+    {
+      "id": "b-4",
+      "category": "bed",
+      "nameAr": "سرير سافوي بسحارة تخزين",
+      "nameEn": "Savoy Storage Bed 180cm",
+      "dimensions": "210 × 185 × 112 cm",
+      "price": 20800,
+      "image": "/images/prod-bed.jpg",
+      "style": "storage",
+      "colors": [
+        { "id": "warm-sand", "nameAr": "رملي دافئ", "nameEn": "Warm Sand", "hex": "#CBBBA6", "accentHex": "#EAE2D6" },
+        { "id": "espresso-cream", "nameAr": "إسبريسو وكريمي", "nameEn": "Espresso & Cream", "hex": "#443025", "accentHex": "#E3DACB" },
+        { "id": "slate-linen", "nameAr": "أزرق رمادي", "nameEn": "Slate Linen", "hex": "#556370", "accentHex": "#D8DEE3" }
+      ]
+    },
+    {
+      "id": "v-1",
+      "category": "vitrine",
+      "nameAr": "نيش فيرونا زجاج بإضاءة LED",
+      "nameEn": "Verona LED Glass Vitrine",
+      "dimensions": "210 × 110 × 45 cm",
+      "price": 17500,
+      "image": "/images/prod-vitrine.jpg",
+      "style": "double-glass",
+      "colors": [
+        { "id": "smoked-walnut", "nameAr": "جوز مدخن", "nameEn": "Smoked Walnut", "hex": "#523728", "accentHex": "#D5B173" },
+        { "id": "matte-black", "nameAr": "أسود مطفي", "nameEn": "Matte Black", "hex": "#292B2E", "accentHex": "#C8A46B" },
+        { "id": "oak-natural", "nameAr": "بلوط طبيعي", "nameEn": "Natural Oak", "hex": "#B78F66", "accentHex": "#3A332C" }
+      ]
+    },
+    {
+      "id": "v-2",
+      "category": "vitrine",
+      "nameAr": "نيش سولار عمودي",
+      "nameEn": "Solar Tall Display Vitrine",
+      "dimensions": "215 × 95 × 42 cm",
+      "price": 15400,
+      "image": "/images/prod-vitrine.jpg",
+      "style": "tall-glass",
+      "colors": [
+        { "id": "dark-espresso", "nameAr": "إسبريسو داكن", "nameEn": "Dark Espresso", "hex": "#3C2B22", "accentHex": "#C8A46B" },
+        { "id": "matte-ivory", "nameAr": "أوف وايت مطفي", "nameEn": "Matte Ivory", "hex": "#E6DFD3", "accentHex": "#B6915E" },
+        { "id": "walnut-warm", "nameAr": "جوز دافئ", "nameEn": "Warm Walnut", "hex": "#6E4730", "accentHex": "#D4B483" }
+      ]
+    },
+    {
+      "id": "v-3",
+      "category": "vitrine",
+      "nameAr": "نيش بوفيه عريض ٣ أبواب",
+      "nameEn": "Wide 3-Door Sideboard Vitrine",
+      "dimensions": "195 × 150 × 45 cm",
+      "price": 21900,
+      "image": "/images/prod-vitrine.jpg",
+      "style": "wide-vitrine",
+      "colors": [
+        { "id": "walnut-warm", "nameAr": "جوز دافئ", "nameEn": "Warm Walnut", "hex": "#6B442D", "accentHex": "#C8A46B" },
+        { "id": "charcoal-ash", "nameAr": "رمادي فحمي", "nameEn": "Charcoal Ash", "hex": "#3B3E42", "accentHex": "#C8A46B" },
+        { "id": "ash-oak", "nameAr": "أش فاتح", "nameEn": "Light Ash", "hex": "#CEBEAA", "accentHex": "#4C3E31" }
+      ]
+    },
+    {
+      "id": "d-1",
+      "category": "dresser",
+      "nameAr": "تسريحة لونا بمرايا دائرية",
+      "nameEn": "Luna Round-Mirror Dresser",
+      "dimensions": "155 × 120 × 45 cm",
+      "price": 11800,
+      "image": "/images/prod-dresser.jpg",
+      "style": "round-mirror",
+      "colors": [
+        { "id": "ash-oak", "nameAr": "بلوط أش", "nameEn": "Ash Oak", "hex": "#C39E74", "accentHex": "#EDE7DD" },
+        { "id": "matte-ivory", "nameAr": "أوف وايت مطفي", "nameEn": "Matte Ivory", "hex": "#EAE3D8", "accentHex": "#C5A065" },
+        { "id": "walnut-warm", "nameAr": "جوز دافئ", "nameEn": "Warm Walnut", "hex": "#6E4730", "accentHex": "#D4B483" }
+      ]
+    },
+    {
+      "id": "d-2",
+      "category": "dresser",
+      "nameAr": "تسريحة كونسول ٤ أدراج",
+      "nameEn": "Console 4-Drawer Vanity",
+      "dimensions": "160 × 135 × 46 cm",
+      "price": 13400,
+      "image": "/images/prod-dresser.jpg",
+      "style": "wide-vanity",
+      "colors": [
+        { "id": "walnut-brass", "nameAr": "جوز ونحاس", "nameEn": "Walnut & Brass", "hex": "#633F2B", "accentHex": "#D5B173" },
+        { "id": "charcoal-ash", "nameAr": "رمادي فحمي", "nameEn": "Charcoal Ash", "hex": "#3B3E42", "accentHex": "#D5B173" },
+        { "id": "sand-beige", "nameAr": "بيج رملي", "nameEn": "Sand Beige", "hex": "#D7CCBC", "accentHex": "#5E4F40" }
+      ]
+    },
+    {
+      "id": "n-1",
+      "category": "nightstand",
+      "nameAr": "كومودينو أوبال بدرجين",
+      "nameEn": "Opal 2-Drawer Nightstand",
+      "dimensions": "55 × 52 × 42 cm",
+      "price": 4600,
+      "image": "/images/prod-nightstand.jpg",
+      "style": "two-drawer",
+      "colors": [
+        { "id": "walnut-warm", "nameAr": "جوز دافئ", "nameEn": "Warm Walnut", "hex": "#6E4730", "accentHex": "#C8A46B" },
+        { "id": "oak-natural", "nameAr": "بلوط طبيعي", "nameEn": "Natural Oak", "hex": "#B8916A", "accentHex": "#3A332C" },
+        { "id": "matte-ivory", "nameAr": "أوف وايت مطفي", "nameEn": "Matte Ivory", "hex": "#EAE3D8", "accentHex": "#C5A065" }
+      ]
+    },
+    {
+      "id": "n-2",
+      "category": "nightstand",
+      "nameAr": "كومودينو نورا عائم",
+      "nameEn": "Nora Pedestal Nightstand",
+      "dimensions": "52 × 48 × 40 cm",
+      "price": 4200,
+      "image": "/images/prod-nightstand.jpg",
+      "style": "pedestal",
+      "colors": [
+        { "id": "smoked-walnut", "nameAr": "جوز مدخن", "nameEn": "Smoked Walnut", "hex": "#4E3427", "accentHex": "#D4B483" },
+        { "id": "charcoal-ash", "nameAr": "رمادي فحمي", "nameEn": "Charcoal Ash", "hex": "#3B3E42", "accentHex": "#C8A46B" },
+        { "id": "sand-beige", "nameAr": "بيج رملي", "nameEn": "Sand Beige", "hex": "#D8CEBE", "accentHex": "#5E4F40" }
+      ]
+    },
+    {
+      "id": "n-3",
+      "category": "nightstand",
+      "nameAr": "كومودينو سول برف مفتوح",
+      "nameEn": "Sol Open-Shelf Nightstand",
+      "dimensions": "56 × 50 × 42 cm",
+      "price": 3950,
+      "image": "/images/prod-nightstand.jpg",
+      "style": "open-shelf",
+      "colors": [
+        { "id": "matte-ivory", "nameAr": "أوف وايت مطفي", "nameEn": "Matte Ivory", "hex": "#EAE3D8", "accentHex": "#B6915E" },
+        { "id": "oak-natural", "nameAr": "بلوط طبيعي", "nameEn": "Natural Oak", "hex": "#B8916A", "accentHex": "#3A332C" },
+        { "id": "terracotta-clay", "nameAr": "طيني دافئ", "nameEn": "Warm Clay", "hex": "#9C6B56", "accentHex": "#E3D6C6" }
+      ]
+    }
+  ]
+}

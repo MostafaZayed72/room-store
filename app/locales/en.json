@@ -1,0 +1,94 @@
+{
+  "brand": {
+    "name": "Room Store",
+    "tagline": "Interactive Furniture Studio"
+  },
+  "nav": {
+    "home": "Home",
+    "readyRooms": "Ready Rooms",
+    "builder": "Room Builder",
+    "craftsmanship": "Craftsmanship"
+  },
+  "hero": {
+    "eyebrow": "Room Store Architectural Furniture",
+    "title": "Design your room piece by piece and preview it in 3D",
+    "subtitle": "Explore curated wardrobes, beds, dressers, nightstands, and vitrines. Switch wood finishes and colors instantly, then orbit your custom room in 3D.",
+    "ctaPrimary": "Launch Room Builder",
+    "ctaSecondary": "Explore Ready Rooms",
+    "stat1Value": "18+",
+    "stat1Label": "Customizable Pieces",
+    "stat2Value": "3D",
+    "stat2Label": "360° Live Room View",
+    "stat3Value": "100%",
+    "stat3Label": "Tailored to Your Palette"
+  },
+  "readyRooms": {
+    "eyebrow": "Curated Collections",
+    "title": "Ready-Made Rooms",
+    "subtitle": "Complete, harmonious room sets. Choose one as-is or open it in the builder to swap pieces and finishes.",
+    "customizeBtn": "Customize Design",
+    "currency": "EGP",
+    "includes": "Includes pre-selected pieces"
+  },
+  "features": {
+    "eyebrow": "Why Room Store",
+    "title": "Furniture selection without the guesswork",
+    "items": [
+      {
+        "title": "Instant Finish Swatches",
+        "desc": "Switch between Warm Walnut, Natural Oak, and Matte Ivory and see updates immediately."
+      },
+      {
+        "title": "Interactive 3D Scene",
+        "desc": "Orbit around your configured room to verify proportions and color harmony from every angle."
+      },
+      {
+        "title": "One-Click WhatsApp Brief",
+        "desc": "Once satisfied, send your complete piece & color specification straight to our showroom."
+      }
+    ]
+  },
+  "builder": {
+    "eyebrow": "Interactive Studio",
+    "title": "Room Builder",
+    "subtitle": "Pick a category, select a piece and finish swatch, and watch your room preview update live.",
+    "categoriesTitle": "Categories",
+    "selectedBadge": "Selected",
+    "selectPiece": "Select Piece",
+    "selectedPiece": "Selected",
+    "removePiece": "Remove",
+    "swapHint": "Pick another piece to swap",
+    "colorLabel": "Finish:",
+    "dimensionsLabel": "Dimensions:",
+    "previewTitle": "Current Room Preview",
+    "emptyPreviewTitle": "Your room is empty",
+    "emptyPreviewDesc": "Choose furniture pieces from the category list to start building your room.",
+    "piecesCount": "pieces selected",
+    "totalPrice": "Estimated Total",
+    "visualizeBtn": "Visualize Room",
+    "clearBtn": "Clear All",
+    "sendWhatsappBtn": "Send Your Design",
+    "presetLoaded": "Ready room loaded! Feel free to swap any piece or finish.",
+    "needOnePiece": "Select at least one piece to visualize your room"
+  },
+  "visualizer": {
+    "title": "Visualize Room — Interactive 3D",
+    "subtitle": "Drag to orbit 360°, scroll or pinch to zoom in and inspect your finishes.",
+    "selectedList": "Pieces in Scene",
+    "sendDesign": "Send Your Design",
+    "copyMessage": "Copy Message",
+    "copied": "Copied!",
+    "resetCamera": "Reset View",
+    "close": "Back to Builder",
+    "messagePreview": "WhatsApp Message Preview"
+  },
+  "common": {
+    "currency": "EGP",
+    "darkMode": "Dark Mode",
+    "lightMode": "Light Mode",
+    "switchLang": "عربي",
+    "whatsappFloat": "WhatsApp Us",
+    "scrollTop": "Back to Top",
+    "footerRights": "© 2026 Room Store. All rights reserved — Interactive Showroom."
+  }
+}
